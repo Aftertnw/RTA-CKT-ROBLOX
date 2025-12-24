@@ -6,6 +6,8 @@ const toast = document.getElementById('toast');
 const charCount = document.getElementById('charCount');
 
 // fields
+const judgmentNoYearEl = document.getElementById('judgmentNoYear'); // ✅ NEW
+
 const informantNameEl = document.getElementById('informantName');
 const informerRankEl = document.getElementById('informerRank');
 const offenderNameEl = document.getElementById('offenderName');
@@ -49,6 +51,11 @@ function validate() {
   let ok = true;
 
   const required = [
+    {
+      id: 'judgmentNoYear',
+      el: judgmentNoYearEl,
+      msg: 'กรุณากรอกครั้งที่ | ปีที่ลงคำพิพากษา',
+    },
     { id: 'informantName', el: informantNameEl, msg: 'กรุณากรอกชื่อผู้แจ้ง' },
     { id: 'informerRank', el: informerRankEl, msg: 'กรุณากรอกยศผู้แจ้ง' },
     { id: 'offenderName', el: offenderNameEl, msg: 'กรุณากรอกชื่อผู้กระทำผิด' },
@@ -73,6 +80,7 @@ function buildFormattedText(data) {
   const SEPARATOR = '-'.repeat(120);
 
   return [
+    `# ${safe(data.judgmentNoYear)}`, // ✅ NEW (บรรทัดแรก)
     `[ 𝙉𝙖𝙢𝙚 𝙤𝙛 𝙞𝙣𝙛𝙤𝙧𝙢𝙖𝙣𝙩 | ชื่อผู้แจ้ง ] : ${safe(data.informantName)}`,
     `[ 𝙄𝙣𝙛𝙤𝙧𝙢𝙚𝙧'𝙨 𝙧𝙖𝙣𝙠|  ยศผู้แจ้ง ] : ${safe(data.informerRank)}`,
     `[ 𝙊𝙛𝙛𝙚𝙣𝙙𝙚𝙧'𝙨 𝙣𝙖𝙢𝙚 | ชื่อผู้กระทำผิด ] : ${safe(data.offenderName)}`,
@@ -95,6 +103,7 @@ function buildFormattedText(data) {
 
 function renderOutput() {
   const data = {
+    judgmentNoYear: judgmentNoYearEl.value.trim(), // ✅ NEW
     informantName: informantNameEl.value.trim(),
     informerRank: informerRankEl.value.trim(),
     offenderName: offenderNameEl.value.trim(),
@@ -150,6 +159,7 @@ clearBtn.addEventListener('click', () => {
   charCount.textContent = '0 ตัวอักษร';
 
   [
+    'judgmentNoYear', // ✅ NEW
     'informantName',
     'informerRank',
     'offenderName',

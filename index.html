@@ -42,6 +42,7 @@
           <h1 class="hero__title">กรอกข้อมูล แล้วได้ข้อความตามฟอร์แมตทันที</h1>
           <p class="hero__desc">
             ระบบจะสรุปเป็นรูปแบบ:
+            <span class="chip">ครั้งที่ | ปี</span>
             <span class="chip">ชื่อผู้แจ้ง</span>
             <span class="chip">ยศผู้แจ้ง</span>
             <span class="chip">ชื่อผู้กระทำผิด</span>
@@ -62,6 +63,21 @@
           </div>
 
           <form id="infoForm" class="form" novalidate>
+            <!-- ✅ NEW: ครั้งที่ | ปี (Required) -->
+            <div class="field">
+              <label class="label" for="judgmentNoYear">
+                ครั้งที่ | ปีที่ลงคำพิพากษา <span class="req">*</span>
+              </label>
+              <input
+                class="input"
+                id="judgmentNoYear"
+                type="text"
+                placeholder="เช่น ๙๘ | ๒๕๖๘"
+                required
+              />
+              <div class="error" data-error-for="judgmentNoYear"></div>
+            </div>
+
             <div class="field">
               <label class="label" for="informantName">
                 ชื่อผู้แจ้ง <span class="req">*</span>
@@ -116,7 +132,7 @@
               <div class="error" data-error-for="offenderRank"></div>
             </div>
 
-            <!-- ✅ NEW: มาตรา -->
+            <!-- มาตรา -->
             <div class="field">
               <label class="label" for="lawArticles">
                 มาตราที่เจ้าหน้าที่สั่งฟ้อง <span class="req">*</span>
@@ -133,7 +149,7 @@
               <div class="error" data-error-for="lawArticles"></div>
             </div>
 
-            <!-- ✅ NEW: โทษ -->
+            <!-- โทษ -->
             <div class="field">
               <label class="label" for="staffPenalty">
                 โทษที่เจ้าหน้าที่สั่งฟ้อง (โทษสถานหนัก) <span class="req">*</span>
