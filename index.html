@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>แบบฟอร์มสรุปข้อความ (Format + Copy)</title>
+
+    <!-- ฟอนต์แนวทางการ/อ่านง่าย (ถ้าไม่อยากโหลดจากภายนอก ลบ 2 บรรทัดนี้ได้) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;700&family=Sarabun:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <div class="brand">
+          <div class="brand__emblem" aria-hidden="true">คร.</div>
+          <div class="brand__text">
+            <div class="brand__title">แบบฟอร์มสรุปข้อความ</div>
+            <div class="brand__subtitle">จัดรูปแบบอัตโนมัติ พร้อมคัดลอก</div>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <a class="nav__link" href="#form">กรอกข้อมูล</a>
+          <a class="nav__link" href="#result">ผลลัพธ์</a>
+        </nav>
+      </div>
+      <div class="topbar__goldline" aria-hidden="true"></div>
+    </header>
+
+    <!-- Page -->
+    <main class="container page">
+      <section class="hero">
+        <div class="hero__card">
+          <h1 class="hero__title">กรอกข้อมูล แล้วได้ข้อความตามฟอร์แมตทันที</h1>
+          <p class="hero__desc">
+            ระบบจะสรุปเป็นรูปแบบ:
+            <span class="chip">[ ชื่อ ]</span>
+            <span class="chip">[ ตำแหน่ง ]</span>
+            <span class="chip">[ หมายเหตุ ]</span>
+            <span class="chip">[ อื่นๆ ]</span>
+          </p>
+        </div>
+      </section>
+
+      <section class="grid">
+        <!-- Form -->
+        <section id="form" class="card">
+          <div class="card__header">
+            <h2 class="card__title">กรอกข้อมูล</h2>
+            <p class="card__hint">
+              กด “สรุปข้อมูล” เพื่อสร้างข้อความ และกด “Copy” เพื่อคัดลอก
+            </p>
+          </div>
+
+          <form id="infoForm" class="form" novalidate>
+            <div class="field">
+              <label class="label" for="name"
+                >ชื่อ <span class="req">*</span></label
+              >
+              <input
+                class="input"
+                id="name"
+                type="text"
+                placeholder="เช่น สมชาย"
+                autocomplete="name"
+                required
+              />
+              <div class="error" data-error-for="name"></div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="position"
+                >ตำแหน่ง <span class="req">*</span></label
+              >
+              <input
+                class="input"
+                id="position"
+                type="text"
+                placeholder="เช่น พนักงาน"
+                required
+              />
+              <div class="error" data-error-for="position"></div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="note">หมายเหตุ</label>
+              <textarea
+                class="textarea"
+                id="note"
+                placeholder="เช่น ลางาน / อื่นๆ"
+              ></textarea>
+            </div>
+
+            <div class="field">
+              <label class="label" for="other">อื่นๆ</label>
+              <textarea
+                class="textarea"
+                id="other"
+                placeholder="ข้อมูลเพิ่มเติม (ถ้ามี)"
+              ></textarea>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn--primary" type="submit">สรุปข้อมูล</button>
+
+              <button
+                class="btn btn--ghost"
+                type="button"
+                id="copyBtn"
+                disabled
+              >
+                Copy
+              </button>
+
+              <button class="btn btn--ghost" type="button" id="clearBtn">
+                ล้าง
+              </button>
+            </div>
+
+            <div
+              class="toast"
+              id="toast"
+              role="status"
+              aria-live="polite"
+            ></div>
+          </form>
+        </section>
+
+        <!-- Output -->
+        <section id="result" class="card">
+          <div class="card__header">
+            <h2 class="card__title">ผลลัพธ์ตามฟอร์แมต</h2>
+            <p class="card__hint">ตรวจสอบความถูกต้องก่อนคัดลอก</p>
+          </div>
+
+          <div class="output">
+            <pre id="output" class="output__pre" aria-label="output"></pre>
+            <div class="output__footer">
+              <span class="muted" id="charCount">0 ตัวอักษร</span>
+              <span class="muted">|</span>
+              <span class="muted">รองรับการคัดลอกด้วย Clipboard API</span>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <footer class="footer">
+        <div class="footer__line" aria-hidden="true"></div>
+        <div class="footer__text">
+          © แบบฟอร์มตัวอย่าง — โทนเว็บทางการ (น้ำเงิน/ทอง)
+        </div>
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
