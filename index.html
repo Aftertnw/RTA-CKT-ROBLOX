@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>แบบฟอร์มสรุปข้อความ (Format + Copy)</title>
 
-    <!-- ฟอนต์แนวทางการ/อ่านง่าย (ถ้าไม่อยากโหลดจากภายนอก ลบ 2 บรรทัดนี้ได้) -->
+    <!-- ฟอนต์ -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -42,10 +42,13 @@
           <h1 class="hero__title">กรอกข้อมูล แล้วได้ข้อความตามฟอร์แมตทันที</h1>
           <p class="hero__desc">
             ระบบจะสรุปเป็นรูปแบบ:
-            <span class="chip">[ ชื่อ ]</span>
-            <span class="chip">[ ตำแหน่ง ]</span>
-            <span class="chip">[ หมายเหตุ ]</span>
-            <span class="chip">[ อื่นๆ ]</span>
+            <span class="chip">ชื่อผู้แจ้ง</span>
+            <span class="chip">ยศผู้แจ้ง</span>
+            <span class="chip">ชื่อผู้กระทำผิด</span>
+            <span class="chip">ยศผู้กระทำผิด</span>
+            <span class="chip">มาตรา</span>
+            <span class="chip">โทษ</span>
+            <span class="chip chip--muted">ผู้พิพากษา/อัยการ/ผู้ประสานงาน</span>
           </p>
         </div>
       </section>
@@ -55,87 +58,128 @@
         <section id="form" class="card">
           <div class="card__header">
             <h2 class="card__title">กรอกข้อมูล</h2>
-            <p class="card__hint">
-              กด “สรุปข้อมูล” เพื่อสร้างข้อความ และกด “Copy” เพื่อคัดลอก
-            </p>
+            <p class="card__hint">กด “สรุปข้อมูล” เพื่อสร้างข้อความ และกด “Copy” เพื่อคัดลอก</p>
           </div>
 
           <form id="infoForm" class="form" novalidate>
             <div class="field">
-              <label class="label" for="name"
-                >ชื่อ <span class="req">*</span></label
-              >
+              <label class="label" for="informantName">
+                ชื่อผู้แจ้ง <span class="req">*</span>
+              </label>
               <input
                 class="input"
-                id="name"
+                id="informantName"
                 type="text"
-                placeholder="เช่น สมชาย"
-                autocomplete="name"
+                placeholder="เช่น nnss_94326"
                 required
               />
-              <div class="error" data-error-for="name"></div>
+              <div class="error" data-error-for="informantName"></div>
             </div>
 
             <div class="field">
-              <label class="label" for="position"
-                >ตำแหน่ง <span class="req">*</span></label
-              >
+              <label class="label" for="informerRank"> ยศผู้แจ้ง <span class="req">*</span> </label>
               <input
                 class="input"
-                id="position"
+                id="informerRank"
                 type="text"
-                placeholder="เช่น พนักงาน"
+                placeholder="เช่น จ่าสิบโท"
                 required
               />
-              <div class="error" data-error-for="position"></div>
+              <div class="error" data-error-for="informerRank"></div>
             </div>
 
             <div class="field">
-              <label class="label" for="note">หมายเหตุ</label>
-              <textarea
-                class="textarea"
-                id="note"
-                placeholder="เช่น ลางาน / อื่นๆ"
-              ></textarea>
+              <label class="label" for="offenderName">
+                ชื่อผู้กระทำผิด <span class="req">*</span>
+              </label>
+              <input
+                class="input"
+                id="offenderName"
+                type="text"
+                placeholder="เช่น Rosamond2534"
+                required
+              />
+              <div class="error" data-error-for="offenderName"></div>
             </div>
 
             <div class="field">
-              <label class="label" for="other">อื่นๆ</label>
+              <label class="label" for="offenderRank">
+                ยศผู้กระทำผิด <span class="req">*</span>
+              </label>
+              <input
+                class="input"
+                id="offenderRank"
+                type="text"
+                placeholder="เช่น จ่าสิบตรี"
+                required
+              />
+              <div class="error" data-error-for="offenderRank"></div>
+            </div>
+
+            <!-- ✅ NEW: มาตรา -->
+            <div class="field">
+              <label class="label" for="lawArticles">
+                มาตราที่เจ้าหน้าที่สั่งฟ้อง <span class="req">*</span>
+              </label>
               <textarea
                 class="textarea"
-                id="other"
-                placeholder="ข้อมูลเพิ่มเติม (ถ้ามี)"
+                id="lawArticles"
+                placeholder="พิมพ์มาแค่ “มาตรา …” (พิมพ์หลายบรรทัดได้)
+ตัวอย่าง:
+มาตรา ๒๒ การฆาตกรรม : การฆาตกรรมโดยเจตนา (โทษสถานเบา - โทษสถานหนัก)
+มาตรา ๒๕ ก่อกบฏ : ก่อกบฏ (โทษสถานหนัก)"
+                required
               ></textarea>
+              <div class="error" data-error-for="lawArticles"></div>
+            </div>
+
+            <!-- ✅ NEW: โทษ -->
+            <div class="field">
+              <label class="label" for="staffPenalty">
+                โทษที่เจ้าหน้าที่สั่งฟ้อง (โทษสถานหนัก) <span class="req">*</span>
+              </label>
+              <textarea
+                class="textarea"
+                id="staffPenalty"
+                placeholder="พิมพ์มาแค่รายการโทษ (หลายบรรทัดได้)
+ตัวอย่าง:
+ลดอัตราชั้นยศเหลือ พลทหาร
+ให้ออกจากราชการโดยไร้เกียรติ
+ขึ้นบัญชีดำ:black_large_square:
+เกมแบน จากเซิร์ฟเวอร์"
+                required
+              ></textarea>
+              <div class="error" data-error-for="staffPenalty"></div>
+            </div>
+
+            <!-- Optional -->
+            <div class="field">
+              <label class="label" for="judge">ผู้พิพากษา</label>
+              <input class="input" id="judge" type="text" placeholder="ถ้ามี" />
+            </div>
+
+            <div class="field">
+              <label class="label" for="prosecutor">อัยการผู้รับผิดชอบคดี</label>
+              <input class="input" id="prosecutor" type="text" placeholder="ถ้ามี" />
+            </div>
+
+            <div class="field">
+              <label class="label" for="coordinator">ผู้ประสานงาน</label>
+              <input class="input" id="coordinator" type="text" placeholder="ถ้ามี" />
             </div>
 
             <div class="actions">
               <button class="btn btn--primary" type="submit">สรุปข้อมูล</button>
-
-              <button
-                class="btn btn--ghost"
-                type="button"
-                id="copyBtn"
-                disabled
-              >
-                Copy
-              </button>
-
-              <button class="btn btn--ghost" type="button" id="clearBtn">
-                ล้าง
-              </button>
+              <button class="btn btn--ghost" type="button" id="copyBtn" disabled>Copy</button>
+              <button class="btn btn--ghost" type="button" id="clearBtn">ล้าง</button>
             </div>
 
-            <div
-              class="toast"
-              id="toast"
-              role="status"
-              aria-live="polite"
-            ></div>
+            <div class="toast" id="toast" role="status" aria-live="polite"></div>
           </form>
         </section>
 
         <!-- Output -->
-        <section id="result" class="card">
+        <section id="result" class="card card--sticky">
           <div class="card__header">
             <h2 class="card__title">ผลลัพธ์ตามฟอร์แมต</h2>
             <p class="card__hint">ตรวจสอบความถูกต้องก่อนคัดลอก</p>
@@ -154,9 +198,7 @@
 
       <footer class="footer">
         <div class="footer__line" aria-hidden="true"></div>
-        <div class="footer__text">
-          © แบบฟอร์มตัวอย่าง — โทนเว็บทางการ (น้ำเงิน/ทอง)
-        </div>
+        <div class="footer__text">© แบบฟอร์มบันทึกคำพิพากษา — by After39</div>
       </footer>
     </main>
 

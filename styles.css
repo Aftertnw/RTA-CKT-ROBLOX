@@ -1,5 +1,14 @@
+/* =========================================================
+   styles.css (CLEAN + FIT VIEWPORT)
+   - desktop: no page scroll, scroll inside cards
+   - fixed footer always visible + safe gap
+   - keep your original navy/gold/paper theme
+   - mobile: normal scroll, stacked layout
+========================================================= */
+
+/* ---------- Variables ---------- */
 :root {
-  /* โทนเว็บทางการ (น้ำเงินเข้ม + ทอง + กระดาษ) */
+  /* Theme */
   --navy-900: #071a33;
   --navy-800: #0b2342;
   --navy-700: #103055;
@@ -18,31 +27,41 @@
   --radius: 18px;
 
   --focus: 0 0 0 4px rgba(201, 162, 39, 0.25);
+
+  /* Layout (สำคัญ: ปรับเลขได้ ถ้าจอคุณสูง/ต่ำต่างกัน) */
+  --topbar-h: 76px; /* ความสูง topbar โดยรวม */
+  --footer-h: 44px; /* ความสูง footer */
+  --footer-gap: 14px; /* ระยะห่างการ์ดกับ footer */
+
+  --page-y: 10px; /* padding แนวตั้งของหน้า */
+  --hero-gap: 10px; /* gap ระหว่าง hero กับ grid */
+  --grid-gap: 16px; /* gap ระหว่าง 2 card */
 }
 
+/* ---------- Base ---------- */
 * {
   box-sizing: border-box;
 }
+
 html,
 body {
   height: 100%;
 }
+
 body {
   margin: 0;
   color: var(--text);
-  background: radial-gradient(
-      900px 500px at 20% 0%,
-      rgba(201, 162, 39, 0.14),
-      transparent 60%
-    ),
-    radial-gradient(
-      900px 500px at 85% 10%,
-      rgba(16, 48, 85, 0.12),
-      transparent 60%
-    ),
+  background: radial-gradient(900px 500px at 20% 0%, rgba(201, 162, 39, 0.14), transparent 60%),
+    radial-gradient(900px 500px at 85% 10%, rgba(16, 48, 85, 0.12), transparent 60%),
     linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
-  font-family: "Sarabun", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: 'Sarabun', system-ui, -apple-system, 'Segoe UI', sans-serif;
   line-height: 1.45;
+}
+
+/* Desktop: ปิด scroll ทั้งหน้า */
+html,
+body {
+  overflow: hidden;
 }
 
 .container {
@@ -50,16 +69,12 @@ body {
   margin: 0 auto;
 }
 
-/* Topbar */
+/* ---------- Topbar ---------- */
 .topbar {
-  position: sticky;
+  position: sticky; /* อยู่บนสุดตลอด */
   top: 0;
-  z-index: 10;
-  background: linear-gradient(
-    180deg,
-    rgba(7, 26, 51, 0.98),
-    rgba(7, 26, 51, 0.92)
-  );
+  z-index: 20;
+  background: linear-gradient(180deg, rgba(7, 26, 51, 0.98), rgba(7, 26, 51, 0.92));
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -83,6 +98,7 @@ body {
   gap: 12px;
   min-width: 260px;
 }
+
 .brand__emblem {
   width: 44px;
   height: 44px;
@@ -95,13 +111,15 @@ body {
   box-shadow: 0 8px 18px rgba(201, 162, 39, 0.25);
   letter-spacing: 0.5px;
 }
+
 .brand__title {
-  font-family: "Noto Serif Thai", serif;
+  font-family: 'Noto Serif Thai', serif;
   color: #fff;
   font-weight: 700;
   font-size: 16px;
   letter-spacing: 0.2px;
 }
+
 .brand__subtitle {
   color: rgba(255, 255, 255, 0.72);
   font-size: 12.5px;
@@ -110,7 +128,10 @@ body {
 .nav {
   display: flex;
   gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
+
 .nav__link {
   color: rgba(255, 255, 255, 0.82);
   text-decoration: none;
@@ -125,37 +146,43 @@ body {
   background: rgba(255, 255, 255, 0.06);
 }
 
-/* Page */
+/* ---------- Page (fit viewport) ---------- */
 .page {
-  padding: 22px 0 26px;
+  height: calc(100vh - var(--topbar-h) - var(--footer-h) - var(--footer-gap));
+  padding: var(--page-y) 0 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
+/* ---------- Hero ---------- */
 .hero {
-  margin: 12px 0 18px;
+  margin: 0 0 var(--hero-gap);
 }
+
 .hero__card {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.72),
-    rgba(255, 255, 255, 0.66)
-  );
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.66));
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 18px 18px;
+  padding: 12px 14px; /* ลดให้พอดีจอ */
   box-shadow: var(--shadow);
 }
+
 .hero__title {
-  margin: 0 0 6px;
-  font-family: "Noto Serif Thai", serif;
+  margin: 0 0 4px;
+  font-family: 'Noto Serif Thai', serif;
   font-weight: 700;
-  font-size: 20px;
+  font-size: 18px; /* ลดให้พอดีจอ */
   color: var(--navy-900);
 }
+
 .hero__desc {
   margin: 0;
   color: var(--muted);
-  font-size: 14.5px;
+  font-size: 13.5px;
+  line-height: 1.35;
 }
+
 .chip {
   display: inline-block;
   padding: 3px 8px;
@@ -163,67 +190,94 @@ body {
   border: 1px solid rgba(201, 162, 39, 0.35);
   background: rgba(201, 162, 39, 0.1);
   color: #5a4600;
-  margin: 0 4px;
+  margin: 0 4px 6px;
   font-weight: 600;
   font-size: 12.5px;
 }
+.chip--muted {
+  border-color: rgba(16, 24, 40, 0.16);
+  background: rgba(16, 24, 40, 0.04);
+  color: rgba(16, 24, 40, 0.72);
+}
 
-/* Grid */
+/* ---------- Grid (take remaining space) ---------- */
 .grid {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 16px;
-}
-@media (max-width: 900px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-  .brand {
-    min-width: unset;
-  }
+  grid-template-columns: 1.02fr 0.98fr;
+  gap: var(--grid-gap);
+  align-items: stretch;
+  padding: 14px; /* เพิ่ม padding ให้ดูเนียน */
+  padding-bottom: calc(var(--footer-gap) + 14px);
+  /* ✅ ทำให้กลมกลืนกับพื้นหลัง */
+  background: radial-gradient(700px 350px at 20% 0%, rgba(201, 162, 39, 0.08), transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(246, 240, 230, 0.55));
+  border: 1px solid rgba(16, 24, 40, 0.06);
+  border-radius: 22px;
+  backdrop-filter: blur(6px);
 }
 
-/* Card */
+/* ---------- Card ---------- */
 .card {
+  height: 100%;
+  max-height: 100%;
   background: rgba(255, 255, 255, 0.72);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
+
 .card__header {
-  padding: 16px 16px 12px;
+  padding: 12px 14px 10px; /* ลดให้เตี้ยลง */
   border-bottom: 1px solid rgba(16, 24, 40, 0.08);
   background: linear-gradient(180deg, rgba(7, 26, 51, 0.03), transparent);
 }
+
 .card__title {
   margin: 0;
-  font-family: "Noto Serif Thai", serif;
+  font-family: 'Noto Serif Thai', serif;
   font-weight: 700;
-  font-size: 17px;
+  font-size: 16px;
   color: var(--navy-900);
 }
+
 .card__hint {
-  margin: 6px 0 0;
+  margin: 4px 0 0;
   color: var(--muted);
-  font-size: 13.5px;
+  font-size: 12.8px;
 }
 
-/* Form */
+/* ปิด sticky เดิม (กันชน footer/คำนวณยาก) */
+.card--sticky {
+  position: static;
+  top: auto;
+}
+
+/* ---------- Form (scroll inside) ---------- */
 .form {
-  padding: 14px 16px 16px;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px 14px 22px; /* กันปุ่มชนด้านล่าง */
 }
 
 .field {
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
+
 .label {
   display: block;
   font-weight: 700;
-  font-size: 14px;
+  font-size: 13.5px;
   color: var(--navy-900);
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
+
 .req {
   color: #b42318;
   font-weight: 800;
@@ -232,17 +286,21 @@ body {
 .input,
 .textarea {
   width: 100%;
-  padding: 11px 12px;
+  padding: 10px 12px;
   border-radius: 14px;
   border: 1px solid rgba(16, 24, 40, 0.18);
   background: rgba(255, 255, 255, 0.92);
   outline: none;
   transition: box-shadow 0.15s ease, border-color 0.15s ease;
-  font-size: 15px;
+  font-size: 14.5px;
 }
+
 .textarea {
-  min-height: 110px;
+  min-height: 92px;
   resize: vertical;
+}
+.textarea--charges {
+  min-height: 96px;
 }
 
 .input:focus,
@@ -258,23 +316,42 @@ body {
   min-height: 16px;
 }
 
+.divider {
+  margin: 14px 0 10px;
+  position: relative;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(16, 24, 40, 0.18), transparent);
+}
+.divider__text {
+  position: relative;
+  top: -12px;
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(16, 24, 40, 0.12);
+  color: rgba(16, 24, 40, 0.72);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+/* ---------- Buttons ---------- */
 .actions {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
 .btn {
   border: 1px solid rgba(16, 24, 40, 0.14);
   background: rgba(255, 255, 255, 0.85);
-  padding: 10px 14px;
-  border-radius: 14px;
+  padding: 9px 12px;
+  border-radius: 12px;
   cursor: pointer;
   font-weight: 700;
-  font-size: 14.5px;
-  transition: transform 0.06s ease, background 0.15s ease,
-    border-color 0.15s ease;
+  font-size: 14px;
+  transition: transform 0.06s ease, background 0.15s ease, border-color 0.15s ease;
 }
 .btn:active {
   transform: translateY(1px);
@@ -283,6 +360,7 @@ body {
   opacity: 0.55;
   cursor: not-allowed;
 }
+
 .btn--primary {
   color: #fff;
   border-color: rgba(0, 0, 0, 0.15);
@@ -303,56 +381,175 @@ body {
   color: var(--muted);
 }
 
-/* Output */
+/* ---------- Output (scroll inside) ---------- */
 .output {
-  padding: 14px 16px 16px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
+
 .output__pre {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+
   margin: 0;
-  padding: 14px 14px;
+  padding: 12px 12px;
   border-radius: 16px;
   border: 1px solid rgba(16, 24, 40, 0.14);
-  background: linear-gradient(
-    180deg,
-    rgba(7, 26, 51, 0.06),
-    rgba(7, 26, 51, 0.03)
-  );
+  background: linear-gradient(180deg, rgba(7, 26, 51, 0.06), rgba(7, 26, 51, 0.03));
   color: #081a30;
+
   white-space: pre-wrap;
   word-break: break-word;
-  min-height: 220px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-    "Liberation Mono", monospace;
-  font-size: 14px;
+
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  font-size: 13.5px;
+  line-height: 1.55;
 }
+
 .output__footer {
-  margin-top: 10px;
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
   align-items: center;
 }
+
 .muted {
   color: var(--muted);
   font-size: 12.5px;
 }
 
-/* Footer */
+/* ---------- Footer (fixed) ---------- */
 .footer {
-  margin-top: 18px;
-  padding: 10px 0 0;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--footer-h);
+  display: flex;
+  align-items: center;
+  z-index: 30;
+
+  background: rgba(246, 240, 230, 0.92);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(16, 24, 40, 0.12);
 }
+
 .footer__line {
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(16, 24, 40, 0.18),
-    transparent
-  );
-  margin-bottom: 10px;
+  display: none;
 }
+
 .footer__text {
+  width: min(1100px, calc(100% - 32px));
+  margin: 0 auto;
   color: rgba(7, 26, 51, 0.65);
   font-size: 12.5px;
+}
+
+/* ---------- Responsive (mobile) ---------- */
+@media (max-width: 900px) {
+  .container {
+    width: min(1100px, calc(100% - 24px));
+  }
+
+  /* มือถือ: กลับมาให้ scroll ได้ */
+  html,
+  body {
+    overflow: auto;
+  }
+
+  .topbar__inner {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .brand {
+    min-width: unset;
+  }
+
+  .page {
+    height: auto;
+    overflow: visible;
+    padding-bottom: 12px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+
+  .card {
+    height: auto;
+    max-height: none;
+  }
+
+  .form {
+    overflow: visible;
+  }
+  .output {
+    overflow: visible;
+  }
+  .output__pre {
+    overflow: visible;
+  }
+
+  .footer {
+    position: static;
+    height: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__title {
+    font-size: 17px;
+  }
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .nav__link {
+    font-size: 13px;
+  }
+}
+/* ================================
+   Modern Scrollbar (Card Form)
+================================ */
+
+/* ทำให้ scroll นุ่มขึ้น */
+.form {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable; /* กัน layout กระตุกตอน scrollbar โผล่ */
+}
+
+/* ---- Chrome / Edge / Safari ---- */
+.form::-webkit-scrollbar {
+  width: 10px;
+}
+
+.form::-webkit-scrollbar-track {
+  background: rgba(16, 24, 40, 0.05);
+  border-radius: 999px;
+  margin: 8px 0; /* เว้นหัว-ท้ายให้ดู modern */
+}
+
+.form::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(16, 24, 40, 0.35), rgba(16, 24, 40, 0.18));
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.72); /* ให้ thumb ดูนุ่ม */
+}
+
+.form::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(201, 162, 39, 0.55), rgba(16, 24, 40, 0.25));
+}
+
+/* ---- Firefox ---- */
+.form {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(16, 24, 40, 0.35) rgba(16, 24, 40, 0.06);
 }
